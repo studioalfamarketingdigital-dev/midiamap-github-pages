@@ -101,7 +101,7 @@ export default function Inventory() {
     <span>Inventário conectado ao Neon · OpenStreetMap <button onClick={clear}>Limpar filtros</button></span>
    </div>
    {loadError && <p className="adm-error">Falha ao consultar o banco: {loadError}</p>}
-   <p className="privacy-note" style={{margin:'0 0 16px'}}>Pontos de referência não representam disponibilidade de mídia. Confirme propriedade, autorização, preço e disponibilidade antes de contratar.</p>
+   <p className="privacy-note" style={{margin:'0 0 8px'}}>Pontos de referência não representam disponibilidade de mídia. Propriedade, autorização, preço e disponibilidade precisam ser confirmados.</p><p className="privacy-note" style={{margin:'0 0 16px'}}>Não encontrou o formato ou a cidade? Envie sua solicitação. A equipe administrativa da MídiaMap fará a prospecção e entrará em contato com os proprietários e operadores para identificar espaços, confirmar condições e retornar com as opções. Os contatos dos fornecedores permanecem internos.</p>
 
    {loading ? (
     <div className="empty-state">Carregando pontos do Brasil…</div>
@@ -158,7 +158,7 @@ export default function Inventory() {
       {sent ? (
        <div className="proposal-success">
         <div className="success-mark">✓</div><h2>Solicitação registrada.</h2>
-        <p>O pedido foi salvo no banco de dados MídiaMap. A equipe poderá acompanhar pelo painel administrativo.</p>
+        <p>O pedido foi salvo no banco de dados MídiaMap. Nossa equipe administrativa irá prospectar os proprietários e operadores, entrar em contato para confirmar as condições e acompanhar seu atendimento pelo painel.</p>
         <button className="button button-dark" onClick={()=>setProposal(null)}>Fechar</button>
        </div>
       ) : (
