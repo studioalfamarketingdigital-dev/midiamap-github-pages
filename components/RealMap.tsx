@@ -50,9 +50,14 @@ export default function RealMap({ spaces, selectedId, onSelect }: Props) {
           fillColor: selected ? '#071c14' : '#19c77a',
           fillOpacity: 1
         }).addTo(mapRef.current);
-        marker.bindPopup(
-          `<div class="leaflet-card"><span>${space.format.toUpperCase()}</span><strong>${space.place}, ${space.city}</strong><small>${space.dimension}</small><b>Solicite uma cotação</b></div>`
-        );
+        const popup = document.createElement('div');
+        popup.className = 'leaflet-card';
+        const kind = document.createElement('span'); kind.textContent = space.format.toUpperCase();
+        const title = document.createElement('strong'); title.textContent = `${space.place}, ${space.city} — ${space.state}`;
+        const detail = document.createElement('small'); detail.textContent = space.dimension;
+        const status = document.createElement('b'); status.textContent = space.validationStatus === 'reference' ? 'Localização de referência' : 'Consulte disponibilidade';
+        popup.append(kind, title, detail, status);
+        marker.bindPopup(popup);
         marker.on('click', () => onSelect(space.id));
         if (selected) marker.openPopup();
         return marker;
