@@ -4,7 +4,7 @@ import { FormEvent, useState } from 'react';
 import { neon } from '../lib/neon';
 
 export default function LoginForm() {
-  const [email, setEmail] = useState('studioalfamarketingdigital@gmail.com');
+  const [email, setEmail] = useState('midiamap@studioalfamkt.online');
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
