@@ -1,3 +1,4 @@
+import AdminHashPanel from '../components/AdminHashPanel';
 import Inventory from '../components/Inventory';
 import ProgrammaticAI from '../components/ProgrammaticAI';
 
@@ -25,6 +26,7 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <AdminHashPanel />
       <main id="top">
         <section className="hero container">
           <div className="hero-copy">
