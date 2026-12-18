@@ -56,9 +56,9 @@ export default function LeadForm({ kind }: { kind: Kind }) {
         ? 'Cadastro enviado! Nossa equipe vai avaliar as informações e entrar em contato.'
         : kind === 'contact' ? 'Mensagem recebida com sucesso! Nossa equipe vai retornar pelo contato informado.' : 'Briefing recebido com sucesso! Nossa equipe comercial vai analisar seu pedido.');
       setForm({ name: '', company: '', email: '', phone: '', city: '', state: 'GO', objective: '', format: '', period: '', budget: '', message: '', website: '', address: '', dimensions: '', price: '' });
-    } catch (e) {
-      const message = e instanceof Error ? e.message : 'Não foi possível enviar agora.';
-      setError('Não foi possível registrar seu envio. ' + message + ' Tente novamente em instantes.');
+    } catch {
+      // Do not expose database/provider errors to anonymous visitors.
+      setError('Não foi possível registrar seu envio. Tente novamente em instantes.');
     } finally {
       setBusy(false);
     }
