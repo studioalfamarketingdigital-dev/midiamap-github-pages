@@ -1,8 +1,18 @@
-node_modules
-.next
-.vercel
-.env*.local
+node_modules/
+.next/
+.vercel/
+out/
 *.tsbuildinfo
 
-# Next.js static export
-out
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+firebase-adminsdk*.json
+
+# Logs and local artifacts
+*.log
+.DS_Store
