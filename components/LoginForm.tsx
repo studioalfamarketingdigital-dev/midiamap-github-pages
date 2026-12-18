@@ -13,7 +13,7 @@ export default function LoginForm() {
     event.preventDefault();
     setBusy(true); setError(''); setSent(false);
     try {
-      const result = await neon.auth.signIn.magicLink({
+      const result = await (neon.auth as any).signIn.magicLink({
         email,
         callbackURL: `${window.location.origin}/adm/`,
       });
